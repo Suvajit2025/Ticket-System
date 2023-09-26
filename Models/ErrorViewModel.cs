@@ -1,4 +1,4 @@
-namespace QuickService.Models
+namespace QuickDesk.Models
 {
     public class ErrorViewModel
     {
