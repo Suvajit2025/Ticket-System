@@ -1,0 +1,166 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\controllers\\connectioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:controllers\\connectioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\views\\connection\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:views\\connection\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\wwwroot\\projectjs\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:wwwroot\\projectjs\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\wwwroot\\custom-css\\ticket.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:wwwroot\\custom-css\\ticket.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\wwwroot\\custom-css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:wwwroot\\custom-css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|d:\\company projects\\ticket\\ticketsystem-2025-apr-30\\ticketsystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DBF45A75-526C-4FA2-9965-32640035F943}|QuickDesk.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Views\\Connection\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Connection\\Index.cshtml",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Views\\Connection\\Index.cshtml",
+              "RelativeToolTip": "Views\\Connection\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABwAAAA7AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-30T05:56:30.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "style.css",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\wwwroot\\Custom-Css\\style.css",
+              "RelativeDocumentMoniker": "wwwroot\\Custom-Css\\style.css",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\wwwroot\\Custom-Css\\style.css",
+              "RelativeToolTip": "wwwroot\\Custom-Css\\style.css",
+              "ViewState": "AQIAAFUCAAAAAAAAAAAAAGACAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-04-30T05:56:31.175Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAAwAAAAAAAAAAADwvxAAAABuAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-30T05:56:31.181Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ConnectionController.cs",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Controllers\\ConnectionController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ConnectionController.cs",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Controllers\\ConnectionController.cs",
+              "RelativeToolTip": "Controllers\\ConnectionController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-30T05:56:31.187Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AQIAANUBAAAAAAAAAAAywN4BAABRAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-30T05:56:31.195Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Dashboard.js",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\wwwroot\\ProjectJS\\Dashboard.js",
+              "RelativeDocumentMoniker": "wwwroot\\ProjectJS\\Dashboard.js",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\wwwroot\\ProjectJS\\Dashboard.js",
+              "RelativeToolTip": "wwwroot\\ProjectJS\\Dashboard.js",
+              "ViewState": "AQIAAGcHAAAAAAAAAAAewJ8HAAAzAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-04-30T05:56:31.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Ticket.css",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\wwwroot\\Custom-Css\\Ticket.css",
+              "RelativeDocumentMoniker": "wwwroot\\Custom-Css\\Ticket.css",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\wwwroot\\Custom-Css\\Ticket.css",
+              "RelativeToolTip": "wwwroot\\Custom-Css\\Ticket.css",
+              "ViewState": "AQIAAGAAAAAAAAAAAADwv24AAAAVAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-04-30T05:56:31.205Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAAA8AAAAAAAAAAADwvxgAAAARAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-30T05:56:31.213Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\COMPANY PROJECTS\\TICKET\\TicketSystem-2025-APR-30\\TicketSystem\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAO8CAAAAAAAAAAA2wPYCAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-30T05:56:31.218Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

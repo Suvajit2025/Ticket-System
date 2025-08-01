@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuickDesk")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d126650889a7ab74c53cb5a128ac6a201f3cbb53")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuickDesk")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuickDesk")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
