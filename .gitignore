@@ -1,0 +1,73 @@
+## Build results
+bin/
+obj/
+[Dd]ebug*/
+[Rr]elease*/
+x64/
+x86/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+## Publish results
+**/publish/
+**/out/
+**/PubTmp/
+
+## VS Code
+.vscode/
+
+## Rider
+.idea/
+
+## Logs
+*.log
+
+## OS generated files
+.DS_Store
+Thumbs.db
+
+## NuGet packages
+*.nupkg
+*.snupkg
+.nuget/
+
+## dotnet CLI
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Visual Studio files
+*.vspscc
+*.vssscc
+.vs/
+
+## Test results
+TestResults/
+*.TestResults.xml
+coverage*.xml
+
+## Other
+*.dbmdl
+*.bak
+*.orig
+*.cache
+*.config.user
+
+# Backup & temp files
+*~
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.swn
+
+# Ignore secrets.json
+secrets.json
