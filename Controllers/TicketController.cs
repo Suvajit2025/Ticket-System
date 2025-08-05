@@ -14,6 +14,7 @@ namespace QuickService.Controllers
     {
         private readonly IConfiguration configuration;
         private IHostEnvironment environment;
+        private string _CompanyId => HttpContext.Session.GetString("CompanyID");
         public TicketController(IConfiguration _configuration, IHostEnvironment _environment)
         {
             configuration = _configuration;
@@ -92,7 +93,7 @@ namespace QuickService.Controllers
         public JsonResult Ticket_Admin_User_List(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsUserInfo> mlist = clsAdminUser.Admin_Dev_List(conn);
+            List<clsUserInfo> mlist = clsAdminUser.Admin_Dev_List(conn, _CompanyId);
             var result = mlist.Where(x => x.Email == useremail);
             return new JsonResult(result);
         }
@@ -101,7 +102,7 @@ namespace QuickService.Controllers
         public JsonResult Ticket_Dev_List()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsUserInfo> mlist = clsAdminUser.Admin_Dev_List(conn);
+            List<clsUserInfo> mlist = clsAdminUser.Admin_Dev_List(conn, _CompanyId);
             var result = mlist.Where(x => x.Admin == false);
             return new JsonResult(result);
         }
