@@ -859,21 +859,40 @@
     //    //$("#hdListDevType").val(listType);
 
     //    let url = "api/ticket/dashboardAllocticketlistAdmall";
-        
+
     //    //console.log(listType);
     //    DevListAdm(url);
     //    $("#ModalDeveloperList").modal('show');
     //});
 
     //Insert Ticket
-    $("#btnAddticket").click(function () {
+    //$("#btnAddticket").click(function () {
+    //    // Modal Data before modal opening
+    //    ModalDefault()
+    //    $("#divImage").hide();
+    //    $("#txtIssue").val("");
+    //    $('#modalAddticket').modal('show');
+    //    //console.log(String($("#hdEmpType").val()));
+    //});
+
+    $(document).on("click", "#btnAddticket", function () {
+
+
         // Modal Data before modal opening
-        ModalDefault()
+        ModalDefault();
         $("#divImage").hide();
         $("#txtIssue").val("");
         $('#modalAddticket').modal('show');
-        //console.log(String($("#hdEmpType").val()));
     });
+    $(document).on("click", "#btnAddUser", function () {
+
+        modaldataUser();
+        loadAdminList();
+        $('#modalAddUser').modal('show');
+
+
+    });
+
     //Closing Insert Modal
     $("#btnClose").click(function () {
         //$("#divImage").hide();
