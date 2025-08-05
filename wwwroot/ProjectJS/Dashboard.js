@@ -223,6 +223,7 @@
                     Admin();
                     adminBarChart();
                     adminLineChart();
+                    renderTopRightButton("admin");
                     $("#lblSwitch").text("");
                     $("#lblSwitch").text("Admin");
                     $("#hdDashType").val("Admin");
@@ -252,6 +253,7 @@
             $("#lblSwitchUser").addClass("fw-bold");
             User();
             userBarChart();
+            renderTopRightButton("user");
         }
         setTimeout(function () {
             $('#divloading').css("display", "none");
@@ -265,6 +267,7 @@
                 Admin();
                 adminBarChart();
                 adminLineChart();
+                renderTopRightButton("admin");
                 $("#lblSwitchUser").removeClass("fw-bold");
                 $("#lblSwitchUser").addClass("small");
                 $("#lblSwitch").addClass("fw-bold");
@@ -285,6 +288,7 @@
         else {
             User();
             userBarChart();
+            renderTopRightButton("user");
             $("#lblSwitch").removeClass("fw-bold");
             $("#lblSwitch").addClass("small");
             $("#lblSwitchUser").addClass("fw-bold");
