@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Common.Utility;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using QuickDesk.BLL;
 using QuickDesk.Models;
@@ -891,7 +892,66 @@ namespace QuickDesk.Controllers
             return new JsonResult(result);
         }
 
+        [HttpGet]
+        [Route("api/ticket/GetAllUser")]
+        public JsonResult GetAllUser()
+        {
+            var companyId = HttpContext.Session.GetString("CompanyID");
+            var globalConn = this.configuration.GetConnectionString("GlobalConnection");
+            try
+            {
+                var actualConn = clsDatabase.GetCompanyConnectionString(companyId, globalConn);
+                var users = clsTicket.User_List(actualConn, companyId); // Get select list
+                return new JsonResult(users); // ✅ Return the result
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new { error = ex.Message });
+            }
+        }
+        [HttpPost]
+        [Route("api/ticket/SaveUser")]
+        public IActionResult SaveUser([FromBody] UserSaveModel model)
+        {
+            if (string.IsNullOrEmpty(model.UserId) || string.IsNullOrEmpty(model.UserRole))
+            {
+                return BadRequest("UserId and UserRole are required.");
+            }
+            var companyId = HttpContext.Session.GetString("CompanyID");
+            var globalConn = this.configuration.GetConnectionString("GlobalConnection");
+            model.UserName = model.UserName.Trim();
+            model.companyid = companyId;
+            try
+            {
+                var actualConn = clsDatabase.GetCompanyConnectionString(companyId, globalConn);
+                var users = clsTicket.User_Save(actualConn, model);
+                return new JsonResult(users); // ✅ Return the result
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new { error = ex.Message });
+            }
 
+            return Ok("User saved successfully.");
+        }
+
+        [HttpGet]
+        [Route("api/ticket/GetAdminUsers")]
+        public JsonResult GetAdminUsers()
+        {
+            var companyId = HttpContext.Session.GetString("CompanyID");
+            var globalConn = this.configuration.GetConnectionString("GlobalConnection");
+            try
+            {
+                var actualConn = clsDatabase.GetCompanyConnectionString(companyId, globalConn);
+                var users = clsTicket.Get_Admin_Users(actualConn, companyId); // Get select list
+                return new JsonResult(users); // ✅ Return the result
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new { error = ex.Message });
+            }
+        }
 
 
         //[HttpGet]
