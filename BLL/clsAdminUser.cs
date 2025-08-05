@@ -6,10 +6,10 @@ namespace QuickDesk.BLL
 {
     public class clsAdminUser
     {
-        public static List<clsUserInfo> Admin_Dev_List(string connection)
+        public static List<clsUserInfo> Admin_Dev_List(string connection,string companyId)
         {
             List<clsUserInfo> mList = new List<clsUserInfo>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Admin_User_List");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Get_Admin_Users", companyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsUserInfo obj = new clsUserInfo();

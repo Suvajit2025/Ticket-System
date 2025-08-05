@@ -11,6 +11,7 @@
         public string RaisedBy { get; set; } = "";
         public string ClosedDate { get; set; } = "";
         public string ClosedBy { get; set; } = "";
+        public int CompanyId { get; set; }=0;
         public clsMiscInfo Category { get; set; } = new clsMiscInfo();
         public clsMiscInfo Priority { get; set; } = new clsMiscInfo();
         public clsMiscInfo Status { get;}= new clsMiscInfo();
@@ -97,4 +98,14 @@
         public string ContentType { get; set; } = "";
         public string? ImgData { get; set; }
     }
+    public class UserSaveModel
+    {
+        public int id { get; set; }
+        public string? UserId { get; set; }
+        public string? UserName { get; set; }
+        public string? UserEmail { get; set; }
+        public string? UserRole { get; set; }
+        public string? companyid { get; set; }
+    }
+
 }

@@ -69,7 +69,7 @@
                                     }
                                     else {
                                         txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                                    }                                    txt += "</span>";
+                                    } txt += "</span>";
                                     txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
                                     txt += "</div>";
                                 }
@@ -116,7 +116,7 @@
                                     }
                                     else {
                                         txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                                    }                                    txt += "</span>";
+                                    } txt += "</span>";
                                     txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
                                     txt += "</div>";
                                 }
@@ -134,7 +134,7 @@
                                     }
                                     else {
                                         txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                                    }                                    txt += "</span>";
+                                    } txt += "</span>";
                                     txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
                                     txt += "</div>";
                                 }
@@ -183,7 +183,7 @@
                             }
                             else {
                                 txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                            }                            txt += "</span>";
+                            } txt += "</span>";
                             txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
                             txt += "</div>";
                         }
@@ -201,7 +201,7 @@
                             }
                             else {
                                 txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                            }                            txt += "</span>";
+                            } txt += "</span>";
                             txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
                             txt += "</div>";
                         }
@@ -209,7 +209,7 @@
                     $(".notification-list").append(txt);
                 })
             }
-            
+
         })
     }, 5000);
 
@@ -223,6 +223,7 @@
                     Admin();
                     adminBarChart();
                     adminLineChart();
+                    renderTopRightButton("admin"); // 👈 Add User button
                     $("#lblSwitch").text("");
                     $("#lblSwitch").text("Admin");
                     $("#hdDashType").val("Admin");
@@ -230,10 +231,12 @@
                     $("#lblSwitchUser").addClass("small");
                     $("#lblSwitch").addClass("fw-bold");
                     $("#lblSwitch").removeClass("small");
+                     
                 }
                 else if (x.admin == false) {
                     Developer();
                     devLineChart();
+                    //renderTopRightButton("dev"); // 👈 New Ticket button
                     $("#lblSwitch").text("");
                     $("#lblSwitch").text("Developer");
                     $("#hdDashType").val("Developer");
@@ -241,6 +244,7 @@
                     $("#lblSwitchUser").addClass("small");
                     $("#lblSwitch").addClass("fw-bold");
                     $("#lblSwitch").removeClass("small");
+                     
                 }
                 $("#chkSwitch").prop("checked", true);
             });
@@ -252,6 +256,7 @@
             $("#lblSwitchUser").addClass("fw-bold");
             User();
             userBarChart();
+            renderTopRightButton("user");
         }
         setTimeout(function () {
             $('#divloading').css("display", "none");
@@ -260,16 +265,18 @@
     //User/Developer/Admin dashboard switch
     $("#chkSwitch").change(function () {
         $('#divloading').css("display", "block");
-        if(this.checked) {
+        if (this.checked) {
             if ($("#hdEmpType").val() == "true") {
                 Admin();
                 adminBarChart();
                 adminLineChart();
+                renderTopRightButton("admin"); // 👈 Add User button
                 $("#lblSwitchUser").removeClass("fw-bold");
                 $("#lblSwitchUser").addClass("small");
                 $("#lblSwitch").addClass("fw-bold");
                 $("#lblSwitch").removeClass("small");
                 $("#hdDashType").val("Admin");
+                 
             }
             else {
                 Developer();
@@ -279,6 +286,7 @@
                 $("#lblSwitchUser").addClass("small")
                 $("#lblSwitch").removeClass("small");
                 $("#hdDashType").val("Developer");
+                //renderTopRightButton("dev"); // 👈 New Ticket button
             }
             $('#divloading').css("display", "none");
         }
@@ -290,10 +298,36 @@
             $("#lblSwitchUser").addClass("fw-bold");
             $("#lblSwitchUser").removeClass("small");
             $("#hdDashType").val("");
-            $('#divloading').css("display", "none");
+            $('#divloading').css("display", "none"); 
+            renderTopRightButton("user"); // 👈 New Ticket button
         }
     });
-    
+
+
+    function renderTopRightButton(buttonType) {
+        // Clear previous button
+        $("#btnAddUser, #btnAddticket").remove();
+
+        // Create button based on type
+        let $button;
+        if (buttonType === "admin") {
+            $button = $(`
+            <button class="btn btn-success rounded-pill" id="btnAddUser">
+                <i class="fa-solid fa-user-plus me-2"></i>Add User
+            </button>
+        `);
+        } else if(buttonType === "user") {
+            $button = $(`
+            <button class="btn btn-primary rounded-pill" id="btnAddticket">
+                <i class="fa-solid fa-plus me-2"></i>New Ticket
+            </button>
+        `);
+        }
+
+        // Inject the button into the uniquely identified header
+        $("#dashboardHeader").append($button);
+    }
+
 
     //User
 
@@ -324,7 +358,7 @@
         //    else {
         //        url = "api/ticket/ticketopenListAllUser";
         //    }
-            
+
         //}
         //else if (listType == "solved") {
         //    if ($("#cardSolvedTicket").html() == 0) {
@@ -833,20 +867,38 @@
     //    //$("#hdListDevType").val(listType);
 
     //    let url = "api/ticket/dashboardAllocticketlistAdmall";
-        
+
     //    //console.log(listType);
     //    DevListAdm(url);
     //    $("#ModalDeveloperList").modal('show');
     //});
 
     //Insert Ticket
-    $("#btnAddticket").click(function () {
+    //$("#btnAddticket").click(function () {
+    //    // Modal Data before modal opening
+    //    alert("New Ticket button clicked!"); // ✅ Alert added
+    //    ModalDefault()
+    //    $("#divImage").hide();
+    //    $("#txtIssue").val("");
+    //    $('#modalAddticket').modal('show');
+    //    //console.log(String($("#hdEmpType").val()));
+    //});
+    $(document).on("click", "#btnAddticket", function () {
+        
+
         // Modal Data before modal opening
-        ModalDefault()
+        ModalDefault();
         $("#divImage").hide();
         $("#txtIssue").val("");
         $('#modalAddticket').modal('show');
-        //console.log(String($("#hdEmpType").val()));
+    });
+    $(document).on("click", "#btnAddUser", function () {
+
+        modaldataUser(); 
+        loadAdminList();
+        $('#modalAddUser').modal('show');
+        
+
     });
     //Closing Insert Modal
     $("#btnClose").click(function () {
@@ -1027,7 +1079,7 @@
             else if (listTypeDev == "close") {
                 url = "api/ticket/ticketclosedDevListAll";
             }
-            DevList(url,param);
+            DevList(url, param);
         }
         //window.location.href = "Dashboard";
     });
@@ -1077,7 +1129,7 @@
                 $("#btnAssignDev").addClass("d-none");
                 $("#ddlAssignDev").addClass("d-none");
                 $("#btnCancelAssign").addClass("d-none");
-                ShowAssignedTicketDetails(idTicket,"");
+                ShowAssignedTicketDetails(idTicket, "");
             }
         });
     });
@@ -1113,7 +1165,7 @@
 
         // Status Dropdown
         let url = "";
-        if ($("#hdDashType").val()=="Admin") {
+        if ($("#hdDashType").val() == "Admin") {
             url = "api/ticket/statuslistAdmin";
         }
         else if ($("#hdDashType").val() == "Developer") {
@@ -1534,6 +1586,8 @@
                 }
             });
         });
+
+       
     }
     function User() {
         $("#btnAddticket").removeClass("d-none");
@@ -1633,6 +1687,133 @@
         $('#divloading').css("display", "none");
     }
 
+    function modaldataUser() {
+        $.get("api/ticket/GetAllUser", function (data) {
+            $("#ddlUserList").empty().append(`<option value="">-- Select --</option>`);
+
+            data.forEach(item => {
+                $("#ddlUserList").append(`
+                <option value="${item.value}" data-email="${item.data_email}" data-companyid="${item.data_companyid}">
+                    ${item.text}
+                </option>
+            `);
+            });
+        });
+    }
+   $(document).on('click', '#btnSaveUser', function () {
+       const $selected = $('#ddlUserList option:selected');
+
+            const id = $('#hdnEditId').val(); // Use this in payload as 'Id' 
+            const userId = $selected.val();
+            const userName = $selected.text();
+            const userEmail = $selected.data('email');
+            const usercompany = $selected.data('companyid');
+            const userRole = $('#ddlUserRole').val();
+
+            // Validation
+            if (!userId) {
+                alert("Please select a user.");
+                return;
+            }
+
+            if (!userRole) {
+                alert("Please select a role.");
+                return;
+            }
+         
+            // Prepare data
+       const payload = {
+                id:id,
+                UserId: userId,
+                UserName: userName,
+                UserEmail: userEmail,
+                usercompany:usercompany,
+                UserRole: userRole
+            };
+
+            console.log("Saving user:", payload);
+
+            // Send to API
+            $.ajax({
+                url: "api/ticket/SaveUser", // your actual API endpoint
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(payload),
+                success: function (res) {
+                    alert("User saved successfully.");
+                    // Reset form
+                    $('#ddlUserList').val('');
+                    $('#ddlUserRole').val('');
+
+                    // Refresh table
+                    loadAdminList();
+                },
+                error: function (err) {
+                    alert("Error saving user: " + (err.responseText || "Unknown error"));
+                }
+            });
+        });
+
+    function loadAdminList() {
+        $.ajax({
+            url: 'api/ticket/GetAdminUsers', // Replace with actual API endpoint
+            type: 'GET',
+            success: function (data) {
+                if (Array.isArray(data) && data.length > 0) {
+                    const html = data.map((user, index) => `
+                    <tr data-userid="${user.userId}">
+                        <td>${index + 1}</td>
+                        <td>${user.userName}</td>
+                        <td>${user.userEmail}</td>
+                        <td>${user.userRole}</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning btnEdit me-1"
+                                data-id="${user.id}"
+                                data-userid="${user.userId}"
+                                data-username="${user.userName}"
+                                data-useremail="${user.userEmail}"
+                                data-userrole="${user.userRole === 'Admin' ? 1 : 0}"
+                                data-companyid="${user.companyid}">Edit</button>
+                            <button class="btn btn-sm btn-danger btnDelete" data-userid="${user.userId}">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+                    $('#tblAdminList').html(html);
+                } else {
+                    $('#tblAdminList').html(`<tr><td colspan="5" class="text-center text-muted">No users found.</td></tr>`);
+                }
+            },
+            error: function (err) {
+                console.error("Error loading admin users:", err);
+                $('#tblAdminList').html(`<tr><td colspan="5" class="text-center text-danger">Error loading users</td></tr>`);
+            }
+        });
+    }
+    $(document).on('click', '.btnEdit', function () {
+        const userId = $(this).data('userid');
+        const userRole = $(this).data('userrole');
+
+        // Set hidden ID value for update if needed
+        $('#hdnEditId').val($(this).data('id') || 0); // You must create <input type="hidden" id="hdnEditId">
+
+        // Set Role dropdown
+        $('#ddlUserRole').val(userRole);
+
+        // Set User dropdown by value
+        $('#ddlUserList').val(userId);
+
+        // Show modal
+        $('#modalAddUser').modal('show');
+    });
+
+
+    $('#ddlUserList').on('change', function () {
+        const selectedEmail = $(this).find(':selected').data('email');
+        const selectedText = $(this).find(':selected').text();
+        $('#txtUserEmail').val(selectedEmail);
+        $('#txtUserName').val(selectedText);
+    });
+
     function ModalDefault() {
         // Date Format from JQuery UI
         //$("txtStartDate")
@@ -1657,7 +1838,7 @@
                 $("#ddlPriority").append("<option value=" + x.idMisc + ">" + x.name + "</option>");
             });
         });
-        
+
 
         if ($("#hdIssueType").val() != 0) {
             url = "api/ticket/categorylist";
@@ -2012,7 +2193,7 @@
         //$("#hdListType").val("");
         //$("#hdListType").val(listType);
         let url = "api/ticket/TicketDetail";
-        let param = { IDTicket: idTicket};
+        let param = { IDTicket: idTicket };
         //$.ajaxSetup({ async: false });
         $.get(url, param, function (data) {
             //console.log(data);
@@ -2282,8 +2463,8 @@
                 txt += "<div class='mb-2 border-bottom pb-2 px-3'>";
                 txt += "<div class='d-flex align-items-center'>";
                 txt += "<img src='data:image/jpg;base64" + x.imgData + "' class='rounded-circle me-2 border border-light' width='25px' height='25px' />";
-                txt += "<label class='text-primary fw-bold' id='lblCommentUserName'>" + x.commentByName +"</label>";
-                txt += "<label class='text-secondary ms-4' id='lblCommentDate'>" + x.commentDate +"</label>";
+                txt += "<label class='text-primary fw-bold' id='lblCommentUserName'>" + x.commentByName + "</label>";
+                txt += "<label class='text-secondary ms-4' id='lblCommentDate'>" + x.commentDate + "</label>";
                 txt += "</div>";
                 txt += "<label class='d-block' id='d-block'>" + x.comment + "</label>";
                 txt += "</div>";
@@ -2313,9 +2494,9 @@
                 /*txt1 += "<td>" + x.ticketNo + "</td>";*/
                 txt1 += "<td>";
                 txt1 += "<div id='divIssue' style='width: 105px; position:relative;'>";
-                txt1 += "<span>" + x.ticketNo +"</span>";
-                txt1 += "<p class='mb-0' style='white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'><b>Issue: </b>" + x.issueDesc +"</p>";
-                txt1 += "<span class='tooltip-custom'>" + x.issueDesc +"</span>";
+                txt1 += "<span>" + x.ticketNo + "</span>";
+                txt1 += "<p class='mb-0' style='white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'><b>Issue: </b>" + x.issueDesc + "</p>";
+                txt1 += "<span class='tooltip-custom'>" + x.issueDesc + "</span>";
                 txt1 += "</div>";
                 txt1 += "</td>";
                 txt1 += "<td>" + x.raisedDate + "</td>";
@@ -2351,7 +2532,7 @@
                 count1++;
             })
             $("#userDashCardTable").find("#tblTicketList").append(txt1);
-            
+
             //$('#lblIssueDash').tooltip();
             $('#divloading').css("display", "none");
         });
@@ -2411,7 +2592,7 @@
             $('#divloading').css("display", "none");
         });
     }
-    function TicketDashListDev(url,param) {
+    function TicketDashListDev(url, param) {
         let txt2 = "";
         $.get(url, param, function (data) {
             let count2 = 1;
@@ -2764,7 +2945,7 @@
                                 //steps: 5,
                                 //stepValue: 5,
                                 //max: 50
-                                max: Math.max(...chartData2) > Math.max(...chartData1) ? Math.max(...chartData2)+5 : Math.max(...chartData1)+5,
+                                max: Math.max(...chartData2) > Math.max(...chartData1) ? Math.max(...chartData2) + 5 : Math.max(...chartData1) + 5,
                                 display: true,
                                 title: {
                                     display: true,

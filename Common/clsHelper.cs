@@ -725,6 +725,34 @@ namespace Common.Utility
             mMessage += "Error Message : " + pError.Message.ToString() + Environment.NewLine;
             return mMessage;
         }
-        
+        public static string GetCompanyConnectionString(string companyId, string globalConnection)
+        {
+            if (string.IsNullOrWhiteSpace(companyId))
+                throw new ArgumentException("Company ID is required", nameof(companyId));
+
+            if (string.IsNullOrWhiteSpace(globalConnection))
+                throw new ArgumentException("Global connection string is required", nameof(globalConnection));
+
+            string actualConnection = "";
+
+            using (SqlConnection con = new SqlConnection(globalConnection))
+            {
+                using (SqlCommand cmd = new SqlCommand("SELECT DatabaseConnection FROM MST_Admin_Company WHERE IDCompany = @CompanyID", con))
+                {
+                    cmd.Parameters.AddWithValue("@CompanyID", companyId);
+                    con.Open();
+                    object result = cmd.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        actualConnection = result.ToString();
+                    }
+                }
+            }
+
+            if (string.IsNullOrEmpty(actualConnection))
+                throw new Exception($"No DatabaseConnection found for CompanyID: {companyId}");
+
+            return actualConnection;
+        }
     }
 }

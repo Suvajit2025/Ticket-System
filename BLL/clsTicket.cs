@@ -1,8 +1,9 @@
-﻿using QuickDesk.Models;
-using System.Data;
-using Common.Utility;
-using System.Collections.Generic;
+﻿using Common.Utility;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
+using QuickDesk.Models;
+using System.Collections;
+using System.Collections.Generic;
+using System.Data;
 
 namespace QuickDesk.BLL
 {
@@ -87,7 +88,7 @@ namespace QuickDesk.BLL
             return clsDatabase.fnDBOperation(connection, "PRC_Ticket_Save",
                                             info.IDTicket, info.TicketNo, info.RaisedBy,
                                             info.Application.IDMisc,info.Priority.IDMisc, 
-                                            info.Category.IDMisc,info.Status.IDMisc,info.IssueDesc, info.PicturePath, info.Remarks.Remarks);
+                                            info.Category.IDMisc,info.Status.IDMisc,info.CompanyId,info.IssueDesc, info.PicturePath, info.Remarks.Remarks);
             
         }
         public static List<clsTicketDashInfo> Ticket_Dashboard_List(string connection, string username)
@@ -235,6 +236,56 @@ namespace QuickDesk.BLL
                 mlist.Add(obj);
             }
             return mlist;
+        }
+        public static List<object> User_List(string connection,string companyId)
+        {
+            List<object> selectList = new List<object>();
+
+            DataTable dt = clsDatabase.fnDataTable(connection, "SP_Ticket_User");
+
+            foreach (DataRow dr in dt.Rows)
+            {
+                selectList.Add(new
+                {
+                    value = dr["IDUser"].ToString(),
+                    text = dr["Name"].ToString(),
+                    data_email = dr["EMAIL"].ToString(),
+                    data_companyid = companyId
+                });
+            }
+
+            return selectList;
+        }
+        public static String User_Save(string connection, UserSaveModel info)
+        {
+            return clsDatabase.fnDBOperation(connection, "PRC_SAVE_Ticket_Admin_User",
+                                            info.id, info.UserId, info.UserName,
+                                            info.UserEmail, info.UserRole,
+                                            info.companyid);
+
+        }
+        public static List<UserSaveModel> Get_Admin_Users(string connection, string companyId)
+        {
+            List<UserSaveModel> selectList = new List<UserSaveModel>();
+
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Get_Admin_Users", companyId);
+
+            foreach (DataRow dr in dt.Rows)
+            {
+                UserSaveModel obj = new UserSaveModel();
+                obj.id = (int)dr["Id"];
+                obj.UserId =dr["IDUser"].ToString();
+                obj.UserName = (string)dr["Name"];
+                obj.UserEmail = (string)dr["Email"];
+                 // 👇 Admin column assumed to be bit/bool or numeric
+                bool isAdmin = Convert.ToBoolean(dr["Admin"]);
+                obj.UserRole = isAdmin ? "Admin" : "Developer";
+
+                obj.companyid = dr["CompanyId"].ToString();
+                selectList.Add(obj);
+            }
+
+            return selectList;
         }
     }
 }

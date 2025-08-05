@@ -29,9 +29,36 @@ namespace QuickDesk.Controllers
             }
             else
             {
-                return View();
-                //return RedirectToAction("Index", "Login");
+                // Use hardcoded fallback values Admin
+                HttpContext.Session.SetString("Email", "iehrmssupport@iecsl.co.in");
+                HttpContext.Session.SetString("Empno", "100965");
+                HttpContext.Session.SetString("Empname", "DEMO ADMIN");
+                HttpContext.Session.SetString("Portal", "10");
+                HttpContext.Session.SetString("PortalURL", "https://hr.example.com");
+                HttpContext.Session.SetString("IssueType", "");
+                HttpContext.Session.SetString("CompanyID", "51");
+                return RedirectToAction("Index", "Dashboard");
+                // Use hardcoded fallback values Admin
+                //HttpContext.Session.SetString("Email", "suvajit.das@iecsl.co.in");
+                //HttpContext.Session.SetString("Empno", "101450");
+                //HttpContext.Session.SetString("Empname", "SUVAJIT DAS");
+                //HttpContext.Session.SetString("Portal", "10");
+                //HttpContext.Session.SetString("PortalURL", "https://hr.example.com");
+                //HttpContext.Session.SetString("IssueType", "");
+                //HttpContext.Session.SetString("CompanyID", "1");
+                //return RedirectToAction("Index", "Dashboard");
+
+                //HttpContext.Session.SetString("Email", "demouser@iecsl.co.in");
+                //HttpContext.Session.SetString("Empno", "101181");
+                //HttpContext.Session.SetString("Empname", "DEMO USER");
+                //HttpContext.Session.SetString("Portal", "10");
+                //HttpContext.Session.SetString("PortalURL", "https://hr.example.com");
+                //HttpContext.Session.SetString("IssueType", "");
+                //HttpContext.Session.SetString("CompanyID", "1");
+                //return RedirectToAction("Index", "Dashboard");
             }
+
+            return View();
         }
         [HttpGet]
         [Route("api/ticket/Loginapplicationlist")]

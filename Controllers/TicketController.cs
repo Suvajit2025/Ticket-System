@@ -91,19 +91,39 @@ namespace QuickService.Controllers
         [Route("api/ticket/AdminUserList")]
         public JsonResult Ticket_Admin_User_List(string useremail)
         {
-            var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsUserInfo> mlist = clsAdminUser.Admin_Dev_List(conn);
-            var result = mlist.Where(x => x.Email == useremail);
-            return new JsonResult(result);
+            var companyId = HttpContext.Session.GetString("CompanyID");
+            var globalConn = this.configuration.GetConnectionString("GlobalConnection");
+            try
+            {
+                var actualConn = clsDatabase.GetCompanyConnectionString(companyId, globalConn);
+                List<clsUserInfo> mlist = clsAdminUser.Admin_Dev_List(actualConn,companyId);
+                var result = mlist.Where(x => x.Email == useremail);
+                return new JsonResult(result);
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new { error = ex.Message });
+            }
+              
         }
         [HttpGet]
         [Route("api/ticket/DevList")]
         public JsonResult Ticket_Dev_List()
         {
-            var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsUserInfo> mlist = clsAdminUser.Admin_Dev_List(conn);
-            var result = mlist.Where(x => x.Admin == false);
-            return new JsonResult(result);
+            var companyId = HttpContext.Session.GetString("CompanyID");
+            var globalConn = this.configuration.GetConnectionString("GlobalConnection");
+            try
+            {
+                var actualConn = clsDatabase.GetCompanyConnectionString(companyId, globalConn);
+                List<clsUserInfo> mlist = clsAdminUser.Admin_Dev_List(actualConn, companyId);
+                var result = mlist.Where(x => x.Admin == false);
+                return new JsonResult(result);
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new { error = ex.Message });
+            }
+          
         }
         //[HttpPost]
         //[Route("api/ticket/DevAssign")]
