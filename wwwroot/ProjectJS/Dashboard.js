@@ -1678,6 +1678,125 @@
         $('#divloading').css("display", "none");
     }
 
+    function modaldataUser() {
+        $.get("api/ticket/GetAllUser", function (data) {
+            $("#ddlUserList").empty().append(`<option value="">-- Select --</option>`);
+
+            data.forEach(item => {
+                $("#ddlUserList").append(`
+                <option value="${item.value}" data-email="${item.data_email}" data-companyid="${item.data_companyid}">
+                    ${item.text}
+                </option>
+            `);
+            });
+        });
+    }
+    $(document).on('click', '#btnSaveUser', function () {
+        const $selected = $('#ddlUserList option:selected');
+
+        const id = $('#hdnEditId').val(); // Use this in payload as 'Id' 
+        const userId = $selected.val();
+        const userName = $selected.text();
+        const userEmail = $selected.data('email');
+        const usercompany = $selected.data('companyid');
+        const userRole = $('#ddlUserRole').val();
+
+        // Validation
+        if (!userId) {
+            alert("Please select a user.");
+            return;
+        }
+
+        if (!userRole) {
+            alert("Please select a role.");
+            return;
+        }
+
+        // Prepare data
+        const payload = {
+            id: id,
+            UserId: userId,
+            UserName: userName,
+            UserEmail: userEmail,
+            usercompany: usercompany,
+            UserRole: userRole
+        };
+
+        console.log("Saving user:", payload);
+
+        // Send to API
+        $.ajax({
+            url: "api/ticket/SaveUser", // your actual API endpoint
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(payload),
+            success: function (res) {
+                alert("User saved successfully.");
+                // Reset form
+                $('#ddlUserList').val('');
+                $('#ddlUserRole').val('');
+
+                // Refresh table
+                loadAdminList();
+            },
+            error: function (err) {
+                alert("Error saving user: " + (err.responseText || "Unknown error"));
+            }
+        });
+    });
+
+    function loadAdminList() {
+        $.ajax({
+            url: 'api/ticket/GetAdminUsers', // Replace with actual API endpoint
+            type: 'GET',
+            success: function (data) {
+                if (Array.isArray(data) && data.length > 0) {
+                    const html = data.map((user, index) => `
+                    <tr data-userid="${user.userId}">
+                        <td>${index + 1}</td>
+                        <td>${user.userName}</td>
+                        <td>${user.userEmail}</td>
+                        <td>${user.userRole}</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning btnEdit me-1"
+                                data-id="${user.id}"
+                                data-userid="${user.userId}"
+                                data-username="${user.userName}"
+                                data-useremail="${user.userEmail}"
+                                data-userrole="${user.userRole === 'Admin' ? 1 : 0}"
+                                data-companyid="${user.companyid}">Edit</button>
+                            <button class="btn btn-sm btn-danger btnDelete" data-userid="${user.userId}">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+                    $('#tblAdminList').html(html);
+                } else {
+                    $('#tblAdminList').html(`<tr><td colspan="5" class="text-center text-muted">No users found.</td></tr>`);
+                }
+            },
+            error: function (err) {
+                console.error("Error loading admin users:", err);
+                $('#tblAdminList').html(`<tr><td colspan="5" class="text-center text-danger">Error loading users</td></tr>`);
+            }
+        });
+    }
+    $(document).on('click', '.btnEdit', function () {
+        const userId = $(this).data('userid');
+        const userRole = $(this).data('userrole');
+
+        // Set hidden ID value for update if needed
+        $('#hdnEditId').val($(this).data('id') || 0); // You must create <input type="hidden" id="hdnEditId">
+
+        // Set Role dropdown
+        $('#ddlUserRole').val(userRole);
+
+        // Set User dropdown by value
+        $('#ddlUserList').val(userId);
+
+        // Show modal
+        $('#modalAddUser').modal('show');
+    });
+
     function ModalDefault() {
         // Date Format from JQuery UI
         //$("txtStartDate")
