@@ -294,7 +294,29 @@
         }
     });
     
+    function renderTopRightButton(buttonType) {
+        // Clear previous button
+        $("#btnAddUser, #btnAddticket").remove();
 
+        // Create button based on type
+        let $button;
+        if (buttonType === "admin") {
+            $button = $(`
+            <button class="btn btn-success rounded-pill" id="btnAddUser">
+                <i class="fa-solid fa-user-plus me-2"></i>Add User
+            </button>
+        `);
+        } else if (buttonType === "user") {
+            $button = $(`
+            <button class="btn btn-primary rounded-pill" id="btnAddticket">
+                <i class="fa-solid fa-plus me-2"></i>New Ticket
+            </button>
+        `);
+        }
+
+        // Inject the button into the uniquely identified header
+        $("#dashboardHeader").append($button);
+    }
     //User
 
     //$("#tblTicketList").on('click','#lblIssueDash',function () {
