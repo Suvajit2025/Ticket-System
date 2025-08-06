@@ -19,10 +19,10 @@ namespace QuickDesk.BLL
             }
             return obj.TicketNo.ToString();
         }
-        public static List<clsTicketInfo> Ticket_List(string connection, string username )
+        public static List<clsTicketInfo> Ticket_List(string connection, string username,string CompanyId )
         {
             List<clsTicketInfo> mList = new List<clsTicketInfo>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_List", username);
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_List", username, CompanyId);
             foreach(DataRow dr in dt.Rows)
             {
                 clsTicketInfo obj = new clsTicketInfo();
@@ -240,7 +240,7 @@ namespace QuickDesk.BLL
         {
             List<object> selectList = new List<object>();
 
-            DataTable dt = clsDatabase.fnDataTable(connection, "SP_Ticket_User");
+            DataTable dt = clsDatabase.fnDataTable(connection, "SP_Ticket_User",companyId);
 
             foreach (DataRow dr in dt.Rows)
             {
