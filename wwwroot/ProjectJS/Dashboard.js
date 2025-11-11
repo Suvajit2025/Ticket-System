@@ -5,213 +5,328 @@
     let param = { "useremail": useremail };
     let prevDataLength = 0;
 
+    //setInterval(function () {
+    //    let urlNoti = "";
+    //    $.get(url1, param, function (data) {
+    //        if (data.length > 0) {
+    //            data.map(function (x) {
+    //                if (x.admin == true) {
+    //                    //Admin
+    //                    urlNoti = "api/ticket/ticketNotificationAdm";
+    //                    $.get(urlNoti, param, function (data) {
+    //                        //console.log(data);
+    //                        var result = data[0];
+    //                        //console.log(result);
+    //                        //if (prevDataLength == 0) {
+    //                        //    $("#notificationDot").css("display", "none");
+    //                        //}
+
+    //                        if ((prevDataLength < data.length && prevDataLength != 0) || result.activeStatusAdm == false) {
+    //                            if ($(".notification-content").is(":visible")) {
+    //                                $("#notificationDot").css("display", "none");
+    //                            }
+    //                            else {
+    //                                $("#notificationDot").css("display", "block");
+    //                            }
+    //                            prevDataLength = data.length;
+    //                        }
+    //                        else {
+    //                            $("#notificationDot").css("display", "none");
+    //                        }
+    //                        let txt = "";
+    //                        $(".notification-list").empty();
+    //                        data.map(function (x) {
+    //                            //console.log(x);
+    //                            if (x.activeStatusAdm == false) {
+    //                                txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center bg-light pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
+    //                                txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
+    //                                txt += "<span class='d-block mx-2 lh-sm'>";
+    //                                if (x.statusBit == true) {
+    //                                    if (x.status == "OPEN") {
+    //                                        txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
+    //                                    }
+    //                                    else {
+    //                                        txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
+    //                                    }
+    //                                }
+    //                                else {
+    //                                    txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
+    //                                }
+    //                                txt += "</span>";
+    //                                txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
+    //                                txt += "</div>";
+    //                            }
+    //                            else {
+    //                                txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
+    //                                txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
+    //                                txt += "<span class='d-block mx-2 lh-sm'>";
+    //                                if (x.statusBit == true) {
+    //                                    if (x.status == "OPEN") {
+    //                                        txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
+    //                                    }
+    //                                    else {
+    //                                        txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
+    //                                    }
+    //                                }
+    //                                else {
+    //                                    txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
+    //                                }                                    txt += "</span>";
+    //                                txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
+    //                                txt += "</div>";
+    //                            }
+    //                        })
+    //                        $(".notification-list").append(txt);
+    //                    })
+    //                }
+    //                else if (x.admin == false) {
+    //                    //Developer
+    //                    urlNoti = "api/ticket/ticketNotificationDev";
+    //                    $.get(urlNoti, param, function (data) {
+    //                        //console.log(data);
+    //                        var result = data[0];
+    //                        //console.log(result);
+    //                        //if (prevDataLength == 0) {
+    //                        //    $("#notificationDot").css("display", "none");
+    //                        //}
+    //                        if ((prevDataLength < data.length && prevDataLength != 0) || result.activeStatusDev == false) {
+    //                            if ($(".notification-content").is(":visible")) {
+    //                                $("#notificationDot").css("display", "none");
+    //                            }
+    //                            else {
+    //                                $("#notificationDot").css("display", "block");
+    //                            }
+    //                            prevDataLength = data.length;
+    //                        }
+    //                        else {
+    //                            $("#notificationDot").css("display", "none");
+    //                        }
+    //                        let txt = "";
+    //                        $(".notification-list").empty();
+    //                        data.map(function (x) {
+    //                            if (x.activeStatusDev == false) {
+    //                                txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center bg-light pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
+    //                                txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
+    //                                txt += "<span class='d-block mx-2 lh-sm'>";
+    //                                if (x.statusBit == true) {
+    //                                    if (x.status == "OPEN") {
+    //                                        txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
+    //                                    }
+    //                                    else {
+    //                                        txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
+    //                                    }
+    //                                }
+    //                                else {
+    //                                    txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
+    //                                }                                    txt += "</span>";
+    //                                txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
+    //                                txt += "</div>";
+    //                            }
+    //                            else {
+    //                                txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
+    //                                txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
+    //                                txt += "<span class='d-block mx-2 lh-sm'>";
+    //                                if (x.statusBit == true) {
+    //                                    if (x.status == "OPEN") {
+    //                                        txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
+    //                                    }
+    //                                    else {
+    //                                        txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
+    //                                    }
+    //                                }
+    //                                else {
+    //                                    txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
+    //                                }                                    txt += "</span>";
+    //                                txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
+    //                                txt += "</div>";
+    //                            }
+    //                        })
+    //                        $(".notification-list").append(txt);
+    //                    })
+    //                }
+    //            })
+    //        }
+    //        else {
+    //            //User
+    //            urlNoti = "api/ticket/ticketNotificationUser";
+    //            $.get(urlNoti, param, function (data) {
+    //                //console.log(data);
+    //                var result = data[0];
+    //                //console.log(result);
+    //                //if (prevDataLength == 0) {
+    //                //    $("#notificationDot").css("display", "none");
+    //                //}
+    //                if ((prevDataLength < data.length && prevDataLength != 0) || result.activeStatusUser == false) {
+    //                    if ($(".notification-content").is(":visible")) {
+    //                        $("#notificationDot").css("display", "none");
+    //                    }
+    //                    else {
+    //                        $("#notificationDot").css("display", "block");
+    //                    }
+    //                    prevDataLength = data.length;
+    //                }
+    //                else {
+    //                    $("#notificationDot").css("display", "none");
+    //                }
+    //                let txt = "";
+    //                $(".notification-list").empty();
+    //                data.map(function (x) {
+    //                    if (x.activeStatusUser == false) {
+    //                        txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center bg-light pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
+    //                        txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
+    //                        txt += "<span class='d-block mx-2 lh-sm'>";
+    //                        if (x.statusBit == true) {
+    //                            if (x.status == "OPEN") {
+    //                                txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
+    //                            }
+    //                            else {
+    //                                txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
+    //                            }
+    //                        }
+    //                        else {
+    //                            txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
+    //                        }                            txt += "</span>";
+    //                        txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
+    //                        txt += "</div>";
+    //                    }
+    //                    else {
+    //                        txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
+    //                        txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
+    //                        txt += "<span class='d-block mx-2 lh-sm'>";
+    //                        if (x.statusBit == true) {
+    //                            if (x.status == "OPEN") {
+    //                                txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
+    //                            }
+    //                            else {
+    //                                txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
+    //                            }
+    //                        }
+    //                        else {
+    //                            txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
+    //                        }                            txt += "</span>";
+    //                        txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
+    //                        txt += "</div>";
+    //                    }
+    //                })
+    //                $(".notification-list").append(txt);
+    //            })
+    //        }
+
+    //    })
+    //}, 5000);
+
     setInterval(function () {
         let urlNoti = "";
         $.get(url1, param, function (data) {
             if (data.length > 0) {
                 data.map(function (x) {
-                    if (x.admin == true) {
-                        //Admin
+                    if (x.admin === true) {
+                        // Admin Notification
                         urlNoti = "api/ticket/ticketNotificationAdm";
                         $.get(urlNoti, param, function (data) {
-                            //console.log(data);
-                            var result = data[0];
-                            //console.log(result);
-                            //if (prevDataLength == 0) {
-                            //    $("#notificationDot").css("display", "none");
-                            //}
-                            if ((prevDataLength < data.length && prevDataLength != 0) || result.activeStatusAdm == false) {
-                                if ($(".notification-content").is(":visible")) {
-                                    $("#notificationDot").css("display", "none");
-                                }
-                                else {
-                                    $("#notificationDot").css("display", "block");
-                                }
-                                prevDataLength = data.length;
-                            }
-                            else {
-                                $("#notificationDot").css("display", "none");
-                            }
-                            let txt = "";
                             $(".notification-list").empty();
-                            data.map(function (x) {
-                                //console.log(x);
-                                if (x.activeStatusAdm == false) {
-                                    txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center bg-light pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
-                                    txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
-                                    txt += "<span class='d-block mx-2 lh-sm'>";
-                                    if (x.statusBit == true) {
-                                        if (x.status == "OPEN") {
-                                            txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
-                                        }
-                                        else {
-                                            txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
-                                        }
-                                    }
-                                    else {
-                                        txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                                    }
-                                    txt += "</span>";
-                                    txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
-                                    txt += "</div>";
+
+                            if (Array.isArray(data) && data.length > 0) {
+                                var result = data[0];
+
+                                if ((prevDataLength < data.length && prevDataLength !== 0) || result.activeStatusAdm === false) {
+                                    $("#notificationDot").toggle(!$(".notification-content").is(":visible"));
+                                    prevDataLength = data.length;
+                                } else {
+                                    $("#notificationDot").hide();
                                 }
-                                else {
-                                    txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
-                                    txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
-                                    txt += "<span class='d-block mx-2 lh-sm'>";
-                                    if (x.statusBit == true) {
-                                        if (x.status == "OPEN") {
-                                            txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
-                                        }
-                                        else {
-                                            txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
-                                        }
-                                    }
-                                    else {
-                                        txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                                    }                                    txt += "</span>";
-                                    txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
-                                    txt += "</div>";
-                                }
-                            })
-                            $(".notification-list").append(txt);
-                        })
-                    }
-                    else if (x.admin == false) {
-                        //Developer
+
+                                let txt = "";
+                                data.forEach(function (x) {
+                                    txt += getNotificationCard(x, "admin");
+                                });
+                                $(".notification-list").append(txt);
+                            } else {
+                                $("#notificationDot").hide();
+                            }
+                        });
+
+                    } else if (x.admin === false) {
+                        // Developer Notification
                         urlNoti = "api/ticket/ticketNotificationDev";
                         $.get(urlNoti, param, function (data) {
-                            //console.log(data);
-                            var result = data[0];
-                            //console.log(result);
-                            //if (prevDataLength == 0) {
-                            //    $("#notificationDot").css("display", "none");
-                            //}
-                            if ((prevDataLength < data.length && prevDataLength != 0) || result.activeStatusDev == false) {
-                                if ($(".notification-content").is(":visible")) {
-                                    $("#notificationDot").css("display", "none");
-                                }
-                                else {
-                                    $("#notificationDot").css("display", "block");
-                                }
-                                prevDataLength = data.length;
-                            }
-                            else {
-                                $("#notificationDot").css("display", "none");
-                            }
-                            let txt = "";
                             $(".notification-list").empty();
-                            data.map(function (x) {
-                                if (x.activeStatusDev == false) {
-                                    txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center bg-light pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
-                                    txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
-                                    txt += "<span class='d-block mx-2 lh-sm'>";
-                                    if (x.statusBit == true) {
-                                        if (x.status == "OPEN") {
-                                            txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
-                                        }
-                                        else {
-                                            txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
-                                        }
-                                    }
-                                    else {
-                                        txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                                    }                                    txt += "</span>";
-                                    txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
-                                    txt += "</div>";
+
+                            if (Array.isArray(data) && data.length > 0) {
+                                var result = data[0];
+
+                                if ((prevDataLength < data.length && prevDataLength !== 0) || result.activeStatusDev === false) {
+                                    $("#notificationDot").toggle(!$(".notification-content").is(":visible"));
+                                    prevDataLength = data.length;
+                                } else {
+                                    $("#notificationDot").hide();
                                 }
-                                else {
-                                    txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
-                                    txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
-                                    txt += "<span class='d-block mx-2 lh-sm'>";
-                                    if (x.statusBit == true) {
-                                        if (x.status == "OPEN") {
-                                            txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
-                                        }
-                                        else {
-                                            txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
-                                        }
-                                    }
-                                    else {
-                                        txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                                    }                                    txt += "</span>";
-                                    txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
-                                    txt += "</div>";
-                                }
-                            })
-                            $(".notification-list").append(txt);
-                        })
+
+                                let txt = "";
+                                data.forEach(function (x) {
+                                    txt += getNotificationCard(x, "dev");
+                                });
+                                $(".notification-list").append(txt);
+                            } else {
+                                $("#notificationDot").hide();
+                            }
+                        });
+
                     }
-                })
-            }
-            else {
-                //User
+                });
+            } else {
+                // Normal User Notification
                 urlNoti = "api/ticket/ticketNotificationUser";
                 $.get(urlNoti, param, function (data) {
-                    //console.log(data);
-                    var result = data[0];
-                    //console.log(result);
-                    //if (prevDataLength == 0) {
-                    //    $("#notificationDot").css("display", "none");
-                    //}
-                    if ((prevDataLength < data.length && prevDataLength != 0) || result.activeStatusUser == false) {
-                        if ($(".notification-content").is(":visible")) {
-                            $("#notificationDot").css("display", "none");
-                        }
-                        else {
-                            $("#notificationDot").css("display", "block");
-                        }
-                        prevDataLength = data.length;
-                    }
-                    else {
-                        $("#notificationDot").css("display", "none");
-                    }
-                    let txt = "";
                     $(".notification-list").empty();
-                    data.map(function (x) {
-                        if (x.activeStatusUser == false) {
-                            txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center bg-light pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
-                            txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
-                            txt += "<span class='d-block mx-2 lh-sm'>";
-                            if (x.statusBit == true) {
-                                if (x.status == "OPEN") {
-                                    txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
-                                }
-                                else {
-                                    txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
-                                }
-                            }
-                            else {
-                                txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                            }                            txt += "</span>";
-                            txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
-                            txt += "</div>";
+
+                    if (Array.isArray(data) && data.length > 0) {
+                        var result = data[0];
+
+                        if ((prevDataLength < data.length && prevDataLength !== 0) || result.activeStatusUser === false) {
+                            $("#notificationDot").toggle(!$(".notification-content").is(":visible"));
+                            prevDataLength = data.length;
+                        } else {
+                            $("#notificationDot").hide();
                         }
-                        else {
-                            txt += "<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center pointer' id='btnNotifications' data-id='" + x.idTicket + "'>";
-                            txt += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
-                            txt += "<span class='d-block mx-2 lh-sm'>";
-                            if (x.statusBit == true) {
-                                if (x.status == "OPEN") {
-                                    txt += "An Issue has been raised by " + x.raisedBy + ". Ticket No. is <b>" + x.ticketNo + "</b>. Click to see details."
-                                }
-                                else {
-                                    txt += "Ticket No. <b>" + x.ticketNo + "</b>'s status has been changed to " + x.status + " by " + x.changedBy + ". Click to see details.";
-                                }
-                            }
-                            else {
-                                txt += "<b>" + x.changedBy + "</b> has commented on Ticket No. <b>" + x.ticketNo + "</b>. Click to see details.";
-                            }                            txt += "</span>";
-                            txt += "<span class='d-block text-secondary'>" + x.changedDate + "</span>";
-                            txt += "</div>";
-                        }
-                    })
-                    $(".notification-list").append(txt);
-                })
+
+                        let txt = "";
+                        data.forEach(function (x) {
+                            txt += getNotificationCard(x, "user");
+                        });
+                        $(".notification-list").append(txt);
+                    } else {
+                        $("#notificationDot").hide();
+                    }
+                });
             }
-            
-        })
+        });
     }, 5000);
+
+    // 🔁 Helper function to generate notification card
+    function getNotificationCard(x, roleType) {
+        const isActive = (roleType === "admin" && x.activeStatusAdm === false) ||
+            (roleType === "dev" && x.activeStatusDev === false) ||
+            (roleType === "user" && x.activeStatusUser === false);
+
+        let card = `<div class='w-100 mb-2 border rounded p-2 d-flex align-items-center ${isActive ? "bg-light" : ""} pointer' id='btnNotifications' data-id='${x.idTicket}'>`;
+        card += "<i class='fa-solid fa-ticket fa-lg text-primary opacity-25 d-block me-3'></i>";
+        card += "<span class='d-block mx-2 lh-sm'>";
+
+        if (x.statusBit === true) {
+            if (x.status === "OPEN") {
+                card += `An Issue has been raised by ${x.raisedBy}. Ticket No. is <b>${x.ticketNo}</b>. Click to see details.`;
+            } else {
+                card += `Ticket No. <b>${x.ticketNo}</b>'s status has been changed to ${x.status} by ${x.changedBy}. Click to see details.`;
+            }
+        } else {
+            card += `<b>${x.changedBy}</b> has commented on Ticket No. <b>${x.ticketNo}</b>. Click to see details.`;
+        }
+
+        card += "</span>";
+        card += `<span class='d-block text-secondary'>${x.changedDate}</span>`;
+        card += "</div>";
+        return card;
+    }
 
     $.get(url1, param, function (data) {
         //console.log(data);
@@ -307,7 +422,7 @@
         if (buttonType === "admin") {
             $button = $(`
             <button class="btn btn-success rounded-pill" id="btnAddUser">
-                <i class="fa-solid fa-user-plus me-2"></i>Add User
+                <i class="fa-solid fa fa-gear fa-spin me-2"></i>Add Settings
             </button>
         `);
         } else if (buttonType === "user") {
@@ -888,6 +1003,7 @@
 
         modaldataUser();
         loadAdminList();
+        loadstatusList();
         $('#modalAddUser').modal('show');
 
 
@@ -897,6 +1013,21 @@
     $("#btnClose").click(function () {
         //$("#divImage").hide();
         $('#modalAddticket').modal('hide');
+    });
+    $("#btnCloseUser").click(function () {
+        //$("#divImage").hide();
+        $('#ddlUserList').val('');
+        $('#ddlUserRole').val(''); 
+
+        $('#modalAddUser').modal('hide');
+    });
+    $("#btnClosestatus").click(function () {
+        //$("#divImage").hide();
+       
+        $('#ddlstatus').val('');
+        $('#ddlUserRoles').val('');
+
+        $('#modalAddUser').modal('hide');
     });
     //Mapping Application and Category
     $("#ddlCategory").change(function () {
@@ -1680,12 +1811,23 @@
 
     function modaldataUser() {
         $.get("api/ticket/GetAllUser", function (data) {
-            $("#ddlUserList").empty().append(`<option value="">-- Select --</option>`);
+            $("#ddlUserList").empty().append(`<option value="">-- Select User --</option>`);
 
             data.forEach(item => {
                 $("#ddlUserList").append(`
                 <option value="${item.value}" data-email="${item.data_email}" data-companyid="${item.data_companyid}">
                     ${item.text}
+                </option>
+            `);
+            });
+        });
+        $.get("api/ticket/statuslist", function (data) {
+            $("#ddlstatus").empty().append(`<option value="">-- Select Status --</option>`);
+           
+            data.forEach(item => {
+                $("#ddlstatus").append(`
+                <option value="${item.idMisc}">
+                    ${item.name}
                 </option>
             `);
             });
@@ -1744,8 +1886,92 @@
             }
         });
     });
+    $(document).on('click', '#btnSavestatussetting', function () {
+        debugger
+        const $selected = $('#ddlstatus option:selected');
 
-    function loadAdminList() {
+        const id = $('#hdnEditstatusId').val(); // Use this in payload as 'Id' 
+        const statusId = $selected.val();
+        const statusName = $selected.text(); 
+        const userRole = $('#ddlUserRoles').val();
+        const userRoleText = $('#ddlUserRoles option:selected').text(); 
+        // Validation
+        if (!statusId) {
+            alert("Please select a user.");
+            return;
+        }
+
+        if (!userRole) {
+            alert("Please select a role.");
+            return;
+        }
+
+        // Prepare data
+        const payload = {
+            id: id,
+            UserId: statusId,
+            UserName: statusName,
+            UserEmail: userRoleText,
+            UserRole: userRole
+        };
+
+        console.log("Saving Status:", payload); 
+        // Send to API
+        $.ajax({
+            url: "api/ticket/SaveStatussetting", // your actual API endpoint
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(payload),
+            success: function (res) {
+                alert("Status Setting saved successfully.");
+                // Reset form
+                $('#ddlstatus').val('');
+                $('#ddlUserRoles').val('');
+
+                // Refresh table
+                loadstatusList();
+            },
+            error: function (err) {
+                alert("Error saving user: " + (err.responseText || "Unknown error"));
+            }
+        });
+    });
+
+    function loadstatusList() {
+        $.ajax({
+            url: 'api/ticket/GetStatussetting', // Replace with actual API endpoint
+            type: 'GET',
+            success: function (data) {
+                if (Array.isArray(data) && data.length > 0) {
+                    const html = data.map((user, index) => `
+                    <tr data-id="${user.userId}">
+                        <td>${index + 1}</td>
+                        <td>${user.userEmail}</td>
+                        <td>${user.userName}</td> 
+                        <td>
+                            <button class="btn btn-sm btn-warning btnEdit1 me-1"
+                                data-id="${user.id}"
+                                data-statusvalue="${user.userId}"
+                                data-status="${user.userName}"
+                                data-role="${user.userEmail}"
+                                data-idrole="${user.userRole}"
+                                data-companyid="${user.companyid}">Edit</button>
+                            <button class="btn btn-sm btn-danger btnDelete" data-userid="${user.id}">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+                    $('#tblsettingsList').html(html);
+                } else {
+                    $('#tblsettingsList').html(`<tr><td colspan="5" class="text-center text-muted">No users found.</td></tr>`);
+                }
+            },
+            error: function (err) {
+                console.error("Error loading admin users:", err);
+                $('#tblsettingsList').html(`<tr><td colspan="5" class="text-center text-danger">Error loading users</td></tr>`);
+            }
+        });
+    }
+    function loadAdminList() { 
         $.ajax({
             url: 'api/ticket/GetAdminUsers', // Replace with actual API endpoint
             type: 'GET',
@@ -1785,7 +2011,7 @@
         const userRole = $(this).data('userrole');
 
         // Set hidden ID value for update if needed
-        $('#hdnEditId').val($(this).data('id') || 0); // You must create <input type="hidden" id="hdnEditId">
+        $('#hdnEditId').val($(this).data('id') || 0); // You must create <input type="hidden" id="hdnEditId"> 
 
         // Set Role dropdown
         $('#ddlUserRole').val(userRole);
@@ -1796,7 +2022,22 @@
         // Show modal
         $('#modalAddUser').modal('show');
     });
+    $(document).on('click', '.btnEdit1', function () {
+        const userId = $(this).data('statusvalue');
+        const userRole = $(this).data('idrole');
 
+        // Set hidden ID value for update if needed
+        $('#hdnEditstatusId').val($(this).data('id') || 0); // You must create <input type="hidden" id="hdnEditId"> 
+
+        // Set Role dropdown
+        $('#ddlUserRoles').val(userRole);
+
+        // Set User dropdown by value
+        $('#ddlstatus').val(userId);
+
+        // Show modal
+        $('#modalAddUser').modal('show');
+    });
     function ModalDefault() {
         // Date Format from JQuery UI
         //$("txtStartDate")

@@ -8,10 +8,10 @@ namespace QuickDesk.BLL
 {
     public class clsTicket
     {
-        public static String Ticket_NO(string connection)
+        public static String Ticket_NO(string connection, string CompanyId)
         {
             clsTicketInfo obj = new clsTicketInfo();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_NO");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_NO",CompanyId);
             if (dt.Rows.Count > 0 )
             {
                 obj.TicketNo = (string)dt.Rows[0]["NO"];
@@ -40,10 +40,10 @@ namespace QuickDesk.BLL
             }
             return mList;
         }
-        public static List<clsTicketInfo> Ticket_List_All(string connection)
+        public static List<clsTicketInfo> Ticket_List_All(string connection,string CompanyId)
         {
             List<clsTicketInfo> mList = new List<clsTicketInfo>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_All");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_All", CompanyId);
             foreach(DataRow dr in dt.Rows)
             {
                 clsTicketInfo obj = new clsTicketInfo();
@@ -82,12 +82,12 @@ namespace QuickDesk.BLL
             }
             return mList;
         }
-        public static String Ticket_Save(string connection, clsTicketInfo info)
+        public static String Ticket_Save(string connection, clsTicketInfo info,string CompanyId)
         {
             return clsDatabase.fnDBOperation(connection, "PRC_Ticket_Save",
                                             info.IDTicket, info.TicketNo, info.RaisedBy,
                                             info.Application.IDMisc,info.Priority.IDMisc, 
-                                            info.Category.IDMisc,info.Status.IDMisc,info.IssueDesc, info.PicturePath, info.Remarks.Remarks);
+                                            info.Category.IDMisc,info.Status.IDMisc,info.IssueDesc, info.PicturePath, info.Remarks.Remarks,CompanyId);
             
         }
         public static List<clsTicketDashInfo> Ticket_Dashboard_List(string connection, string username)
@@ -127,10 +127,10 @@ namespace QuickDesk.BLL
             }
             return mList;
         }
-        public static List<clsTicketApplicationCategoryMap> Ticket_Application_Category_Map(string connection)
+        public static List<clsTicketApplicationCategoryMap> Ticket_Application_Category_Map(string connection,string CompanyId)
         {
             List<clsTicketApplicationCategoryMap> mlist = new List<clsTicketApplicationCategoryMap>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Application_Category_Map");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Application_Category_Map", CompanyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsTicketApplicationCategoryMap obj = new clsTicketApplicationCategoryMap();
@@ -143,10 +143,10 @@ namespace QuickDesk.BLL
             }
             return mlist;
         }
-        public static List<clsTempTicketRecentActivities> Ticket_Recent_Activities(string connection)
+        public static List<clsTempTicketRecentActivities> Ticket_Recent_Activities(string connection,string CompanyId)
         {
             List<clsTempTicketRecentActivities> mlist = new List<clsTempTicketRecentActivities>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Recent_Changes");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Recent_Changes", CompanyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsTempTicketRecentActivities obj = new clsTempTicketRecentActivities();
@@ -164,10 +164,10 @@ namespace QuickDesk.BLL
             }
             return mlist;
         }
-        public static List<clsTempTicketRecentActivities> Ticket_Notification(string connection)
+        public static List<clsTempTicketRecentActivities> Ticket_Notification(string connection,string CompanyId)
         {
             List<clsTempTicketRecentActivities> mlist = new List<clsTempTicketRecentActivities>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Notification");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Notification",CompanyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsTempTicketRecentActivities obj = new clsTempTicketRecentActivities();
@@ -196,14 +196,14 @@ namespace QuickDesk.BLL
         {
             return clsDatabase.fnDBOperation(connection, "PRC_Ticket_Notification_Update",info.IDTicket, userType);
         }
-        public static String Ticket_Send_Comment(string connection, clsTicketComment info)
+        public static String Ticket_Send_Comment(string connection, clsTicketComment info,string CompanyId)
         {
-            return clsDatabase.fnDBOperation(connection, "PRC_Ticket_Save_Comment", info.IDTicket,info.CommentBy,info.Comment);
+            return clsDatabase.fnDBOperation(connection, "PRC_Ticket_Save_Comment", info.IDTicket,info.CommentBy,info.Comment,CompanyId);
         }
-        public static List<clsTicketComment> Ticket_Show_Comment(string connection)
+        public static List<clsTicketComment> Ticket_Show_Comment(string connection,string CompanyId)
         {
             List<clsTicketComment> mlist = new List<clsTicketComment>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Show_Comment");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Show_Comment", CompanyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsTicketComment obj = new clsTicketComment();
@@ -220,10 +220,10 @@ namespace QuickDesk.BLL
             }
             return mlist;
         }
-        public static List<clsTicketUserImage> Ticket_Show_Image(string connection)
+        public static List<clsTicketUserImage> Ticket_Show_Image(string connection,string CompanyId)
         {
             List<clsTicketUserImage> mlist = new List<clsTicketUserImage>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_EmpImage");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_EmpImage", CompanyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsTicketUserImage obj = new clsTicketUserImage();
@@ -279,6 +279,40 @@ namespace QuickDesk.BLL
                 // 👇 Admin column assumed to be bit/bool or numeric
                 bool isAdmin = Convert.ToBoolean(dr["Admin"]);
                 obj.UserRole = isAdmin ? "Admin" : "Developer";
+
+                obj.companyid = dr["CompanyId"].ToString();
+                selectList.Add(obj);
+            }
+
+            return selectList;
+        }
+
+        public static String GetCompanyCode(string Connection,string CompanyId)
+        {
+            return clsDatabase.fnDBOperation(Connection, "PRC_GET_COMPANYCODE", CompanyId);
+        }
+        public static String UserwiseStatus_Save(string connection, UserSaveModel info)
+        {
+            return clsDatabase.fnDBOperation(connection, "PRC_SAVE_Ticket_Role_Status_Mapping",
+                                            info.id, info.UserId, info.UserName,
+                                            info.UserEmail, info.UserRole,
+                                            info.companyid);
+
+        }
+        public static List<UserSaveModel> Get_status_Settings(string connection, string companyId)
+        {
+            List<UserSaveModel> selectList = new List<UserSaveModel>();
+
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Get_Ticket_Role_Status_Mapping", companyId);
+
+            foreach (DataRow dr in dt.Rows)
+            {
+                UserSaveModel obj = new UserSaveModel();
+                obj.id = (int)dr["IDStatusRoleMap"];
+                obj.UserId = dr["StatusValue"].ToString();
+                obj.UserName = (string)dr["Status"];
+                obj.UserEmail = (string)dr["Role"];
+                obj.UserRole = Convert.ToUInt32(dr["IDRole"]).ToString(); 
 
                 obj.companyid = dr["CompanyId"].ToString();
                 selectList.Add(obj);

@@ -20,10 +20,10 @@ namespace QuickDesk.BLL
             }
             return mList;
         }
-        public static List<clsTempDevAssign> Assigned_Dev_List(string connection)
+        public static List<clsTempDevAssign> Assigned_Dev_List(string connection, string CompanyId)
         {
             List<clsTempDevAssign> mList = new List<clsTempDevAssign>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Assign_Dev_List");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Assign_Dev_List", CompanyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsTempDevAssign obj = new clsTempDevAssign();
@@ -36,16 +36,16 @@ namespace QuickDesk.BLL
             }
             return mList;
         }
-        public static String Assign_Dev(string connection, clsDevAssign info)
+        public static String Assign_Dev(string connection, clsDevAssign info,string CompanyId)
         {
             return clsDatabase.fnDBOperation(connection, "PRC_Ticket_Assign_Dev",
-                                            info.IDTicket, info.IDAllocatedTo, info.IDAllocateby);
+                                            info.IDTicket, info.IDAllocatedTo, info.IDAllocateby, CompanyId);
 
         }
-        public static List<clsTempAssignedTickets> Assigned_Ticket_List(string connection)
+        public static List<clsTempAssignedTickets> Assigned_Ticket_List(string connection,string CompanyId)
         {
             List<clsTempAssignedTickets> mList = new List<clsTempAssignedTickets>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Assigned_List");
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Assigned_List", CompanyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsTempAssignedTickets obj = new clsTempAssignedTickets();
@@ -66,10 +66,10 @@ namespace QuickDesk.BLL
             return mList;
         }
 
-        public static List<clsEmpInfo> Employee_List(String Con)
+        public static List<clsEmpInfo> Employee_List(String Con,string CompanyId)
         {
             List<clsEmpInfo> mlist = new List<clsEmpInfo>();
-            DataTable DT = clsDatabase.fnDataTable(Con, "PRC_Survey_Employee_List");
+            DataTable DT = clsDatabase.fnDataTable(Con, "PRC_Survey_Employee_List", CompanyId);
             foreach (DataRow dr in DT.Rows)
             {
                 clsEmpInfo obj = new clsEmpInfo();

@@ -5,6 +5,7 @@ using QuickDesk.BLL;
 using QuickDesk.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Text.RegularExpressions;
 
 namespace QuickDesk.Controllers
@@ -50,7 +51,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Dashboard_List(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             //var result = clsTicket.Ticket_Dashboard_List(conn, username);
             var result = mlist.Where(x => x.RaisedBy == username).Take(4);
             return new JsonResult(result);
@@ -60,7 +61,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_AllList_No(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var count = mlist.Where(x => x.RaisedBy == username).Count();
             return new JsonResult(count);
         }
@@ -69,7 +70,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_List_All_User(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             //var result = clsTicket.Ticket_Dashboard_List(conn, username);
             var result = mlist.Where(x => x.RaisedBy == username);
             return new JsonResult(result);
@@ -79,7 +80,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Open_No(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var count = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "OPEN" ).Count();
             return new JsonResult(count);
         }
@@ -88,7 +89,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Open_List(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "OPEN").Take(4);
             return new JsonResult(result);
         }
@@ -97,7 +98,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Open_All_User(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "OPEN");
             return new JsonResult(result);
         }
@@ -106,7 +107,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Review_No(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "REVIEW").Count();
             return new JsonResult(result);
         }
@@ -115,7 +116,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Review_List(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "REVIEW");
             return new JsonResult(result);
         }
@@ -124,7 +125,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Allocated_No(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var count = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "ALLOCATED").Count();
             return new JsonResult(count);
         }
@@ -134,7 +135,7 @@ namespace QuickDesk.Controllers
         {
             //username= HttpContext.Session.GetString("Email");
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == HttpContext.Session.GetString("Email") && x.Status.Name == "ALLOCATED");
             return new JsonResult(result);
         }
@@ -143,7 +144,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Solved_No(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var count = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "SOLVED").Count();
             return new JsonResult(count);
         }
@@ -152,7 +153,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Solved_List(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "SOLVED").Take(4);
             return new JsonResult(result);
         }
@@ -161,7 +162,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Solved_All_User(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "SOLVED");
             return new JsonResult(result);
         }
@@ -170,7 +171,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Closed_No(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var count = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "CLOSE").Count();
             return new JsonResult(count);
         }
@@ -179,7 +180,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Close_List(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "CLOSE").Take(4);
             return new JsonResult(result);
         }
@@ -188,7 +189,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Close_All_User(string username)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username && x.Status.Name == "CLOSE");
             return new JsonResult(result);
         }
@@ -198,7 +199,7 @@ namespace QuickDesk.Controllers
         {
             username = Regex.Replace(username, @"\s+", " ");
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Recent_Activities(conn);
+            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Recent_Activities(conn,_CompanyId);
             var result = mlist.Where(x => x.RaisedBy == username).Take(4);
             return new JsonResult(result);
         }
@@ -207,8 +208,8 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Notification_User(string userEmail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempTicketRecentActivities> mlist1 = clsTicket.Ticket_Recent_Activities(conn);
-            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Notification(conn);
+            List<clsTempTicketRecentActivities> mlist1 = clsTicket.Ticket_Recent_Activities(conn, _CompanyId);
+            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Notification(conn,_CompanyId);
             //List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Recent_Activities(conn);
             var result = mlist.Where(x=> x.RaisedBy == userEmail);
             return new JsonResult(result);
@@ -220,7 +221,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_AllList_No_Dev(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail).Count();
             return new JsonResult(count);
@@ -230,7 +231,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_List_Dev(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail).Take(5);
             return new JsonResult(count);
@@ -240,7 +241,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_AllList_Dev(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail);
             return new JsonResult(count);
@@ -250,7 +251,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_DevAssigned_Count(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "ALLOCATED").Count();
             return new JsonResult(count);
@@ -260,7 +261,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_DevAssigned_List_Dash(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "ALLOCATED").Take(4);
             return new JsonResult(count);
@@ -270,7 +271,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_DevAssigned_List_All(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "ALLOCATED");
             return new JsonResult(count);
@@ -280,7 +281,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Solved_No_Dev(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "SOLVED").Count();
             return new JsonResult(count);
@@ -290,7 +291,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Solved_Dev_List_Dash(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "SOLVED").Take(4);
             return new JsonResult(count);
@@ -300,7 +301,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Solved_Dev_List_All(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "SOLVED");
             return new JsonResult(count);
@@ -310,7 +311,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Closed_No_Dev(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "CLOSE").Count();
             return new JsonResult(count);
@@ -320,7 +321,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Closed_Dev_List_Dash(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "CLOSE").Take(4);
             return new JsonResult(count);
@@ -330,7 +331,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Closed_Dev_List_All(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mlist = clsAdminUser.Assigned_Ticket_List(conn, _CompanyId);
             //var count = result.Count();
             var count = mlist.Where(x => x.AllocatedToMail == useremail && x.Status == "CLOSE");
             return new JsonResult(count);
@@ -342,8 +343,8 @@ namespace QuickDesk.Controllers
             var username = HttpContext.Session.GetString("Empname");
             username = Regex.Replace(username, @"\s+", " ");
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempTicketRecentActivities> mlist1 = clsTicket.Ticket_Recent_Activities(conn);
-            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Notification(conn);
+            List<clsTempTicketRecentActivities> mlist1 = clsTicket.Ticket_Recent_Activities(conn, _CompanyId);
+            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Notification(conn,_CompanyId);
             var result = mlist.Where(x=> x.IDAllocatedTo == userEmail || x.RaisedBy.ToUpper() == username);
             return new JsonResult(result);
         }
@@ -498,7 +499,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_AllocList_Adm()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempAssignedTickets> mList = clsAdminUser.Assigned_Ticket_List(conn);
+            List<clsTempAssignedTickets> mList = clsAdminUser.Assigned_Ticket_List(conn,_CompanyId);
             //var count = result.Count();
             var result = mList.Where(x => x.Status == "ALLOCATED");
             return new JsonResult(result);
@@ -508,7 +509,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_AssignedDeveloper_List(int IDTicket)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn);
+            List<clsTicketInfo> mlist = clsTicket.Ticket_List_All(conn, _CompanyId);
             var result = mlist.Where(x => x.IDTicket == IDTicket);
             return new JsonResult(result);
         }
@@ -517,7 +518,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Recent_Activities_Admin()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Recent_Activities(conn);
+            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Recent_Activities(conn, _CompanyId);
             var result = mlist.Take(4);
             return new JsonResult(result);
         }
@@ -526,8 +527,8 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Notification_Admin(string userEmail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Recent_Activities(conn);
-            var result = clsTicket.Ticket_Notification(conn);
+            List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Recent_Activities(conn, _CompanyId);
+            var result = clsTicket.Ticket_Notification(conn, _CompanyId);
             //List<clsTempTicketRecentActivities> mlist = clsTicket.Ticket_Recent_Activities(conn);
             //var result = mlist.Take(4);
             return new JsonResult(result);
@@ -553,12 +554,20 @@ namespace QuickDesk.Controllers
         [Route("api/ticket/ticketsaveDash")]
         public JsonResult Ticket_Save(clsTicketInfo info, IFormFile File, string changedBy)
         {
+            var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
+            var companyCode = "";
+
+            //companyCode = clsTicket.GetCompanyCode(conn, _CompanyId);
             if (File != null)
             {
                 string wwwPath = this.environment.ContentRootPath + "\\wwwroot\\TicketImg";
+
                 //string contentPath = environment.ContentRootPath + "\\TicketImg";
 
                 string path = Path.Combine(wwwPath, info.TicketNo);
+                //string wwwPath = Path.Combine(this.environment.ContentRootPath, "wwwroot", companyCode, "TicketImg");
+                //string path = Path.Combine(wwwPath, info.TicketNo);
+
                 if (!Directory.Exists(path))
                 {
                     Directory.CreateDirectory(path);
@@ -585,13 +594,13 @@ namespace QuickDesk.Controllers
                 info.PicturePath = "";
             }
 
-            var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var temp = clsTicket.Ticket_Save(conn, info);
+            
+            var temp = clsTicket.Ticket_Save(conn, info,_CompanyId);
             var result = temp == "" ? "Ticket successfully raised...." : temp;
 
             string DevEmailStatus = "";
             //Ticket Raise by details
-            List<clsEmpInfo> mlist = clsAdminUser.Employee_List(conn);
+            List<clsEmpInfo> mlist = clsAdminUser.Employee_List(conn, _CompanyId);
             var RaisedByDtls = mlist.Where(x => x.empemail == info.RaisedBy).ToList();
             var raisedbyName = RaisedByDtls[0].empname;
             //Status changed by details
@@ -600,7 +609,7 @@ namespace QuickDesk.Controllers
             //Ticket Details
             if (info.IDTicket != 0)
             {
-                List<clsTicketInfo> mlist3 = clsTicket.Ticket_List_All(conn);
+                List<clsTicketInfo> mlist3 = clsTicket.Ticket_List_All(conn, _CompanyId);
                 var TicketDtls = mlist3.Where(x => x.IDTicket == info.IDTicket).ToList();
 
                 //Status Change by Admin
@@ -682,7 +691,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_No()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsTicket.Ticket_NO(conn);
+            var result = clsTicket.Ticket_NO(conn,_CompanyId);
             return new JsonResult(result);
         }
         [HttpGet]
@@ -690,7 +699,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Priority()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsMisc.Misc_List(conn, "PRIORITY");
+            var result = clsMisc.Misc_List(conn, "PRIORITY",_CompanyId);
             return new JsonResult(result);
         }
         [HttpGet]
@@ -698,7 +707,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Application()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsMisc.Misc_List(conn, "APP");
+            var result = clsMisc.Misc_List(conn, "APP", _CompanyId);
             return new JsonResult(result);
         }
         [HttpGet]
@@ -706,7 +715,15 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Category()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsMisc.Misc_List(conn, "CATEGORY");
+            var result = clsMisc.Misc_List(conn, "CATEGORY", _CompanyId);
+            return new JsonResult(result);
+        }
+        [HttpGet]
+        [Route("api/ticket/statuslist")]
+        public JsonResult Ticket_Status()
+        {
+            var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
+            var result = clsMisc.Misc_List(conn, "STATUS", _CompanyId);
             return new JsonResult(result);
         }
         [HttpGet]
@@ -714,7 +731,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Status_Admin()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsMisc.Misc_List(conn, "Admin");
+            var result = clsMisc.Misc_List(conn, "Admin", _CompanyId);
             return new JsonResult(result);
         }
         [HttpGet]
@@ -722,7 +739,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Status_Dev()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsMisc.Misc_List(conn, "Developer");
+            var result = clsMisc.Misc_List(conn, "Developer", _CompanyId);
             return new JsonResult(result);
         }
         [HttpGet]
@@ -730,7 +747,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Status_User()
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsMisc.Misc_List(conn, "User");
+            var result = clsMisc.Misc_List(conn, "User", _CompanyId);
             return new JsonResult(result);
         }
         [HttpGet]
@@ -747,7 +764,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Assigned_Dev_Details(long IDTicket)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTempDevAssign> mlist = clsAdminUser.Assigned_Dev_List(conn);
+            List<clsTempDevAssign> mlist = clsAdminUser.Assigned_Dev_List(conn,_CompanyId);
             var result = mlist.Where(x => x.IDTicket == IDTicket);
             return new JsonResult(result);
         }
@@ -756,12 +773,12 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Dev_Assign(clsDevAssign info, string sessionUName, string raisedBy, string appName)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var temp = clsAdminUser.Assign_Dev(conn, info);
+            var temp = clsAdminUser.Assign_Dev(conn, info,_CompanyId);
             var result = temp == "" ? "Ticket successfully raised...." : temp;
             string DevEmailStatus = "";
             //string AdminEmailStatus = "";
             //string RaisedByEmailStatus = "";
-            List<clsTempDevAssign> mlist = clsAdminUser.Assigned_Dev_List(conn);
+            List<clsTempDevAssign> mlist = clsAdminUser.Assigned_Dev_List(conn,_CompanyId);
             var devName = mlist.Where(x => x.DevEmail == info.IDAllocatedTo).ToList();
             if (temp == "")
             {
@@ -813,7 +830,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Application_Category_Map(int Application)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketApplicationCategoryMap> mlist = clsTicket.Ticket_Application_Category_Map(conn);
+            List<clsTicketApplicationCategoryMap> mlist = clsTicket.Ticket_Application_Category_Map(conn,_CompanyId);
             var result = mlist.Where(x => x.IDCat == Application);
             return new JsonResult(result);
         }
@@ -822,7 +839,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_ShowComment(clsTicketInfo info)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketComment> mlist = clsTicket.Ticket_Show_Comment(conn);
+            List<clsTicketComment> mlist = clsTicket.Ticket_Show_Comment(conn,_CompanyId);
             var result = mlist.Where(x => x.IDTicket == info.IDTicket);
             return new JsonResult(result);
         }
@@ -831,7 +848,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_ShowComment_Image(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            List<clsTicketUserImage> mlist = clsTicket.Ticket_Show_Image(conn);
+            List<clsTicketUserImage> mlist = clsTicket.Ticket_Show_Image(conn,_CompanyId);
             var result = mlist.Where(x => x.empemail == useremail);
             return new JsonResult(result);
         }
@@ -840,7 +857,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Send_Comment(clsTicketComment info)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsTicket.Ticket_Send_Comment(conn, info);
+            var result = clsTicket.Ticket_Send_Comment(conn, info,_CompanyId);
             return new JsonResult(result);
         }
 
@@ -851,7 +868,7 @@ namespace QuickDesk.Controllers
         public JsonResult Ticket_Chart_Application(string useremail)
         {
             var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
-            var result = clsChart.Chart_Applications(conn, useremail);
+            var result = clsChart.Chart_Applications(conn, useremail,_CompanyId);
             return new JsonResult(result);
         }
         [HttpGet]
@@ -932,7 +949,7 @@ namespace QuickDesk.Controllers
                 return new JsonResult(new { error = ex.Message });
             }
 
-            return Ok("User saved successfully.");
+             
         }
 
         [HttpGet]
@@ -952,7 +969,44 @@ namespace QuickDesk.Controllers
             }
         }
 
+        [HttpPost]
+        [Route("api/ticket/SaveStatussetting")]
+        public IActionResult SaveStatussetting([FromBody] UserSaveModel model)
+        {
+            if (string.IsNullOrEmpty(model.UserId) || string.IsNullOrEmpty(model.UserRole))
+            {
+                return BadRequest("status and UserRole are required.");
+            }
 
+            model.UserName = model.UserName.Trim();
+            model.companyid = _CompanyId;
+            try
+            {
+                var conn = this.configuration.GetConnectionString("QuickDeskAdmin");
+                var users = clsTicket.UserwiseStatus_Save(conn, model);
+                return new JsonResult(users); // ✅ Return the result
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new { error = ex.Message });
+            } 
+        }
+        [HttpGet]
+        [Route("api/ticket/GetStatussetting")]
+        public JsonResult GetStatussetting()
+        {
+
+            try
+            {
+                var actualConn = this.configuration.GetConnectionString("QuickDeskAdmin");
+                var users = clsTicket.Get_status_Settings(actualConn, _CompanyId); // Get select list
+                return new JsonResult(users); // ✅ Return the result
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new { error = ex.Message });
+            }
+        }
         //[HttpGet]
         //[Route("api/ticket/ticketsolvedList")]
         //public JsonResult Ticket_Solved_List_Dev(string username)

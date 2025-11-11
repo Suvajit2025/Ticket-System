@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using QuickDesk.BLL;
 
 namespace QuickDesk.Controllers
@@ -25,6 +26,7 @@ namespace QuickDesk.Controllers
                 HttpContext.Session.SetString("Portal", HttpContext.Request.Query["Portal"]);
                 HttpContext.Session.SetString("PortalURL", HttpContext.Request.Query["PortalURL"]);
                 HttpContext.Session.SetString("IssueType", HttpContext.Request.Query["IssueType"]);
+                HttpContext.Session.SetString("CompanyID", HttpContext.Request.Query["IssueType"]);
                 return RedirectToAction("Index", "Dashboard");
             }
             else
@@ -39,22 +41,22 @@ namespace QuickDesk.Controllers
                 HttpContext.Session.SetString("CompanyID", "1");
                 return RedirectToAction("Index", "Dashboard");
                 // Use hardcoded fallback values Admin
-                //HttpContext.Session.SetString("Email", "suvajit.das@iecsl.co.in");
-                //HttpContext.Session.SetString("Empno", "101450");
-                //HttpContext.Session.SetString("Empname", "SUVAJIT DAS");
+                //HttpContext.Session.SetString("Email", "accounts@jiyaexim.com");
+                //HttpContext.Session.SetString("Empno", "100968");
+                //HttpContext.Session.SetString("Empname", "BIPRO DAS");
                 //HttpContext.Session.SetString("Portal", "10");
                 //HttpContext.Session.SetString("PortalURL", "https://hr.example.com");
                 //HttpContext.Session.SetString("IssueType", "");
-                //HttpContext.Session.SetString("CompanyID", "1");
+                //HttpContext.Session.SetString("CompanyID", "55");
                 //return RedirectToAction("Index", "Dashboard");
 
-                //HttpContext.Session.SetString("Email", "demouser@iecsl.co.in");
-                //HttpContext.Session.SetString("Empno", "101181");
-                //HttpContext.Session.SetString("Empname", "DEMO USER");
+                //HttpContext.Session.SetString("Email", "asrafulbims3184@gmail.com");
+                //HttpContext.Session.SetString("Empno", "100967");
+                //HttpContext.Session.SetString("Empname", "SK. ASRAFUL");
                 //HttpContext.Session.SetString("Portal", "10");
                 //HttpContext.Session.SetString("PortalURL", "https://hr.example.com");
                 //HttpContext.Session.SetString("IssueType", "");
-                //HttpContext.Session.SetString("CompanyID", "1");
+                //HttpContext.Session.SetString("CompanyID", "51");
                 //return RedirectToAction("Index", "Dashboard");
             }
 

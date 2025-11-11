@@ -410,7 +410,7 @@
     </div>
 </div>
 
-<div class="modal" tabindex="-1" role="dialog" id="modalAddUser">
+@* <div class="modal" tabindex="-1" role="dialog" id="modalAddUser">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content small">
 
@@ -463,25 +463,151 @@
                                 </tr>
                             </thead>
                             <tbody id="tblAdminList">
-                                <!-- Example static row -->
-                                <!--
-                                <tr>
-                                    <td>1</td>
-                                    <td>Jane Doe</td>
-                                    <td>jane@example.com</td>
-                                    <td>Admin</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-warning btnEdit me-1">Edit</button>
-                                        <button class="btn btn-sm btn-danger btnDelete">Delete</button>
-                                    </td>
-                                </tr>
-                                -->
+                                
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
             <!-- End Admin List -->
+
+        </div>
+    </div>
+</div> *@
+<div class="modal" tabindex="-1" role="dialog" id="modalAddUser">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content small">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Settings </h5>
+            </div>
+
+            <div class="modal-body p-0">
+                <!-- Nav Tabs -->
+                <ul class="nav nav-tabs px-3 pt-3" id="userTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="add-tab" data-bs-toggle="tab" data-bs-target="#addUserTab"
+                                type="button" role="tab">
+                            User Add
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="config-tab" data-bs-toggle="tab" data-bs-target="#configTab"
+                                type="button" role="tab">
+                            Type Settings
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content p-3">
+                    <!-- Add User Tab -->
+                    <div class="tab-pane fade show active" id="addUserTab" role="tabpanel">
+                        <input type="hidden" id="hdnEditId" name="id" value="0" />
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label>Role</label>
+                                <select id="ddlUserRole" class="form-select form-select-sm">
+                                    <option value="">-- Select Role --</option>
+                                    <option value="1">Admin</option>
+                                    <option value="0">Developer</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Select From List</label>
+                                <select id="ddlUserList" class="form-select form-select-sm">
+                                    <option value="">-- Select User --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-sm btn-secondary rounded-pill me-2" data-bs-dismiss="modal" id="btnCloseUser">Close</button>
+                            <button type="button" class="btn btn-sm btn-primary rounded-pill" id="btnSaveUser">Save User</button>
+                        </div>
+
+                        <!-- Admin List -->
+                        <div class="card border shadow-sm mt-4">
+                            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                <strong class="text-dark">User List</strong>
+                                <i class="bi bi-person-lines-fill text-secondary"></i>
+                            </div>
+                            <div class="card-body p-2">
+                                <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
+                                    <table class="table table-sm table-striped mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Role</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tblAdminList">
+                                            <!-- Dynamic rows will be injected here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Admin List -->
+                    </div>
+
+                    <!-- Configuration Tab -->
+                    <div class="tab-pane fade" id="configTab" role="tabpanel">
+                        <!-- Your configuration content here -->
+                        <input type="hidden" id="hdnEditstatusId" name="id" value="0" />
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label>Role</label>
+                                <select id="ddlUserRoles" class="form-select form-select-sm">
+                                    <option value="">-- Select Role --</option>
+                                    <option value="1">Admin</option>
+                                    <option value="3">Developer</option>
+                                    <option value="2">User</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Select Application Status</label>
+                                <select id="ddlstatus" class="form-select form-select-sm">
+                                    <option value="">-- Select Status --</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-sm btn-secondary rounded-pill me-2" data-bs-dismiss="modal" id="btnCloseUser">Close</button>
+                            <button type="button" class="btn btn-sm btn-primary rounded-pill" id="btnSavestatussetting">Save Settings</button>
+                        </div>
+
+                        <!-- Admin List -->
+                        <div class="card border shadow-sm mt-4">
+                            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                <strong class="text-dark">User List</strong>
+                                <i class="bi bi-person-lines-fill text-secondary"></i>
+                            </div>
+                            <div class="card-body p-2">
+                                <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
+                                    <table class="table table-sm table-striped mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Role</th>
+                                                <th>Settings Name</th> 
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tblsettingsList">
+                                            <!-- Dynamic rows will be injected here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Admin List -->
+                    </div>
+                </div>
+            </div>
 
         </div>
     </div>

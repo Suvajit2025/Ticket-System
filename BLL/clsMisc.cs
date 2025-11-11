@@ -7,10 +7,10 @@ namespace QuickDesk.BLL
 {
     public class clsMisc
     {
-        public static List<clsMiscInfo> Misc_List(string connection, string type)
+        public static List<clsMiscInfo> Misc_List(string connection, string type,string CompanyId)
         {
             List < clsMiscInfo > mList = new List<clsMiscInfo> ();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Misc_List", type);
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Misc_List", type, CompanyId);
             foreach(DataRow dr in dt.Rows)
             {
                 clsMiscInfo obj= new clsMiscInfo ();

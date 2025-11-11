@@ -6,10 +6,10 @@ namespace QuickDesk.BLL
 {
     public class clsChart
     {
-        public static List<clsChartApplication> Chart_Applications(string connection, string useremail)
+        public static List<clsChartApplication> Chart_Applications(string connection, string useremail,string CompanyId)
         {
             List<clsChartApplication> mList = new List<clsChartApplication>();
-            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Chart_Application", useremail);
+            DataTable dt = clsDatabase.fnDataTable(connection, "PRC_Ticket_Chart_Application", useremail,CompanyId);
             foreach (DataRow dr in dt.Rows)
             {
                 clsChartApplication obj = new clsChartApplication();
